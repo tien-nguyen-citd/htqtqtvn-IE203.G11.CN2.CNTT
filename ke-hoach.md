@@ -35,5 +35,5 @@ Slide trình bày khoảng 40–50 phút, cả ba thành viên cùng nói. Nhóm
 | 26/11 | 6 mô hình, bộ câu hỏi phỏng vấn | Xong |
 | 29/11 | Phân tích định tính, định lượng, đủ 6 chương bản nháp | Xong |
 | 04/12 | Soát và sửa báo cáo Word | Đang làm |
-| 08/12 | Slide bản đầu | Mới có một số hình |
+| 08/12 | Slide bản đầu | Đã có hình mô hình |
 | 12/12 | Nhóm báo cáo | Chưa tới |
