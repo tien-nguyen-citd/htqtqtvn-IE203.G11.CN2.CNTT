@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_HT1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="coursework/tools/bpmn/builder.ts" exporterVersion="1.0">
+<bpmn:definitions xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_HT1" targetNamespace="http://bpmn.io/schema/bpmn">
   <bpmn:message id="HoSoTrucTuyen" name="Hồ sơ ứng tuyển trực tuyến" />
-  <bpmn:collaboration id="HT1">
+  <bpmn:collaboration id="HT1" name="Tuyển dụng nhân sự mặt đất">
     <bpmn:participant id="P_ThiSinh" name="Thí sinh" />
     <bpmn:participant id="P_Hang" name="Vietnam Airlines" processRef="P_Hang_Process" />
     <bpmn:messageFlow id="Tin_TrucTuyen" name="Hồ sơ ứng tuyển trực tuyến" sourceRef="P_ThiSinh" targetRef="S" />
   </bpmn:collaboration>
-  <bpmn:process id="P_Hang_Process" isExecutable="false">
+  <bpmn:process id="P_Hang_Process" name="Tuyển dụng nhân sự mặt đất" isExecutable="false">
+    <bpmn:documentation>Quy trình bắt đầu khi Vietnam Airlines tiếp nhận hồ sơ ứng tuyển trực tuyến vào vị trí chuyên viên tại Trung tâm Dịch vụ và Khai thác sân bay. Đầu mối tuyển dụng và Hội đồng tuyển dụng xử lý hồ sơ qua sơ tuyển, kiểm tra, phỏng vấn, khám sức khỏe và xác minh lý lịch, đến khi ghi nhận thí sinh đạt yêu cầu hoặc dừng xét vì hồ sơ hay thí sinh không đáp ứng yêu cầu của một vòng.</bpmn:documentation>
     <bpmn:laneSet id="P_Hang_Process_LaneSet">
       <bpmn:lane id="L_HoiDong" name="Hội đồng tuyển dụng">
         <bpmn:flowNodeRef>S</bpmn:flowNodeRef>
@@ -435,7 +436,7 @@
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">Thiếu ít nhất một yêu cầu</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
   </bpmn:process>
-  <bpmn:collaboration id="Collab_PhongVan">
+  <bpmn:collaboration id="Collab_PhongVan" name="Đối chiếu hồ sơ bản cứng và tổ chức phỏng vấn">
     <bpmn:participant id="P_ThiSinh_Vong4" name="Thí sinh" />
     <bpmn:participant id="P_Hang_Vong4" name="Vietnam Airlines" processRef="Process_PhongVan" />
     <bpmn:messageFlow id="Tin_BanCung" name="Hồ sơ bản cứng" sourceRef="P_ThiSinh_Vong4" targetRef="B21" />
@@ -507,7 +508,7 @@
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">Không đạt</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
   </bpmn:process>
-  <bpmndi:BPMNDiagram id="Diagram_HT1">
+  <bpmndi:BPMNDiagram id="Diagram_HT1" name="Tuyển dụng nhân sự mặt đất">
     <bpmndi:BPMNPlane id="Plane_HT1" bpmnElement="HT1">
       <bpmndi:BPMNShape id="P_ThiSinh_di" bpmnElement="P_ThiSinh" isHorizontal="true">
         <dc:Bounds x="0" y="0" width="1540" height="58" />
@@ -1189,7 +1190,7 @@
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
-  <bpmndi:BPMNDiagram id="Diagram_Collab_PhongVan">
+  <bpmndi:BPMNDiagram id="Diagram_Collab_PhongVan" name="Đối chiếu hồ sơ bản cứng và tổ chức phỏng vấn">
     <bpmndi:BPMNPlane id="Plane_B7" bpmnElement="Collab_PhongVan">
       <bpmndi:BPMNShape id="P_ThiSinh_Vong4_di" bpmnElement="P_ThiSinh_Vong4" isHorizontal="true">
         <dc:Bounds x="0" y="0" width="1510" height="58" />

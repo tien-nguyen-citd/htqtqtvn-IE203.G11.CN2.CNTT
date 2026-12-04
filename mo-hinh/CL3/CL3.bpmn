@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_CL3" targetNamespace="http://bpmn.io/schema/bpmn" exporter="coursework/tools/bpmn/builder.ts" exporterVersion="1.0">
-  <bpmn:collaboration id="CL3">
+<bpmn:definitions xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_CL3" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:collaboration id="CL3" name="Xử lý chậm, hủy chuyến: chăm sóc, bồi thường">
     <bpmn:participant id="P_HanhKhach" name="Hành khách" />
     <bpmn:participant id="P_VNA" name="Vietnam Airlines" processRef="P_VNA_Process" />
     <bpmn:messageFlow id="Tin_Cham" name="Thông báo chậm chuyến" sourceRef="B2" targetRef="P_HanhKhach" />
@@ -10,7 +10,8 @@
     <bpmn:messageFlow id="Tin_LuaChon" name="Lựa chọn của hành khách" sourceRef="P_HanhKhach" targetRef="B6" />
     <bpmn:messageFlow id="Tin_ChuaCoPhuongAn" name="Chưa có phương án" sourceRef="B11" targetRef="P_HanhKhach" />
   </bpmn:collaboration>
-  <bpmn:process id="P_VNA_Process" isExecutable="false">
+  <bpmn:process id="P_VNA_Process" name="Xử lý chậm, hủy chuyến: chăm sóc, bồi thường" isExecutable="false">
+    <bpmn:documentation>Quy trình bắt đầu khi Vietnam Airlines ghi nhận chậm chuyến, hủy chuyến hoặc lịch bay thay đổi sớm hay muộn hơn 5 giờ so với giờ đi trên vé. Hãng thông báo, chăm sóc hành khách và xét bồi thường ứng trước, rồi kết thúc khi đã xác nhận hành trình thay thế, chuyển yêu cầu hoàn vé, giữ nguyên chuyến đã đặt, thống nhất hỗ trợ khác hoặc ghi nhận hành khách không phản hồi hay từ chối các phương án.</bpmn:documentation>
     <bpmn:laneSet id="P_VNA_Process_LaneSet">
       <bpmn:lane id="L_DieuHanh" name="Điều hành chuyến bay">
         <bpmn:flowNodeRef>S</bpmn:flowNodeRef>
@@ -521,7 +522,7 @@
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">Từ chối mọi phương án</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
   </bpmn:process>
-  <bpmndi:BPMNDiagram id="Diagram_CL3">
+  <bpmndi:BPMNDiagram id="Diagram_CL3" name="Xử lý chậm, hủy chuyến: chăm sóc, bồi thường">
     <bpmndi:BPMNPlane id="Plane_CL3" bpmnElement="CL3">
       <bpmndi:BPMNShape id="P_HanhKhach_di" bpmnElement="P_HanhKhach" isHorizontal="true">
         <dc:Bounds x="0" y="0" width="907" height="32" />

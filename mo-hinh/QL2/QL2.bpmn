@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_QL2" targetNamespace="http://bpmn.io/schema/bpmn" exporter="coursework/tools/bpmn/builder.ts" exporterVersion="1.0">
-  <bpmn:collaboration id="QL2">
+<bpmn:definitions xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_QL2" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:collaboration id="QL2" name="Ra nghị quyết Hội đồng quản trị về chủ trương, chính sách">
     <bpmn:participant id="P_Hang" name="Vietnam Airlines" processRef="P_Hang_Process" />
   </bpmn:collaboration>
-  <bpmn:process id="P_Hang_Process" isExecutable="false">
+  <bpmn:process id="P_Hang_Process" name="Ra nghị quyết Hội đồng quản trị về chủ trương, chính sách" isExecutable="false">
+    <bpmn:documentation>Quy trình bắt đầu khi Hội đồng quản trị tiếp nhận đề nghị họp bằng văn bản về chủ trương, chính sách. Kết quả có thể là chuyển nghị quyết cho Tổng giám đốc, chuyển tờ trình cho Đại hội đồng cổ đông, hoặc dừng vì đề nghị không được thông qua, cuộc họp không được triệu tập hay không tiến hành được lần hai, hoặc biên bản không đủ điều kiện ký.</bpmn:documentation>
     <bpmn:laneSet id="P_Hang_Process_LaneSet">
       <bpmn:lane id="L_ThanhVien" name="Thành viên HĐQT và đầu mối đề nghị">
         <bpmn:flowNodeRef>S</bpmn:flowNodeRef>
@@ -545,7 +546,7 @@
     <bpmn:sequenceFlow id="F_M4_M3" sourceRef="M4" targetRef="M3" />
     <bpmn:sequenceFlow id="F_M3_Z4" sourceRef="M3" targetRef="Z4" />
   </bpmn:process>
-  <bpmndi:BPMNDiagram id="Diagram_QL2">
+  <bpmndi:BPMNDiagram id="Diagram_QL2" name="Ra nghị quyết Hội đồng quản trị về chủ trương, chính sách">
     <bpmndi:BPMNPlane id="Plane_QL2" bpmnElement="QL2">
       <bpmndi:BPMNShape id="P_Hang_di" bpmnElement="P_Hang" isHorizontal="true">
         <dc:Bounds x="0" y="0" width="1510" height="2000" />
