@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_CL4" targetNamespace="http://bpmn.io/schema/bpmn" exporter="coursework/tools/bpmn/builder.ts" exporterVersion="1.0">
-  <bpmn:collaboration id="CL4">
+<bpmn:definitions xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_CL4" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:collaboration id="CL4" name="Hoàn vé">
     <bpmn:participant id="P_HanhKhach" name="Hành khách" />
     <bpmn:participant id="P_VNA" name="Vietnam Airlines" processRef="P_VNA_Process" />
     <bpmn:participant id="P_DaiLy" name="Đại lý chỉ định" />
@@ -10,7 +10,8 @@
     <bpmn:messageFlow id="Tin_ChiHoan" name="Khoản hoàn" sourceRef="B27" targetRef="P_DaiLy" />
     <bpmn:messageFlow id="Tin_XacNhan" name="Xác nhận đã hoàn cho người nhận" sourceRef="P_DaiLy" targetRef="B27" />
   </bpmn:collaboration>
-  <bpmn:process id="P_VNA_Process" isExecutable="false">
+  <bpmn:process id="P_VNA_Process" name="Hoàn vé" isExecutable="false">
+    <bpmn:documentation>Quy trình bắt đầu khi Vietnam Airlines tiếp nhận yêu cầu hoàn vé tự nguyện hoặc không tự nguyện. Hãng kiểm tra điều kiện và kết thúc khi khoản hoàn được nhận, giá trị vé được bảo lưu, yêu cầu bị từ chối hoặc khoản hoàn được xác định bằng không.</bpmn:documentation>
     <bpmn:laneSet id="P_VNA_Process_LaneSet">
       <bpmn:lane id="L_TiepNhan" name="Tiếp nhận hoàn vé">
         <bpmn:flowNodeRef>S</bpmn:flowNodeRef>
@@ -489,7 +490,7 @@
     <bpmn:sequenceFlow id="F_B27_M7" sourceRef="B27" targetRef="M7" />
     <bpmn:sequenceFlow id="F_M7_K1" sourceRef="M7" targetRef="K1" />
   </bpmn:process>
-  <bpmndi:BPMNDiagram id="Diagram_CL4">
+  <bpmndi:BPMNDiagram id="Diagram_CL4" name="Hoàn vé">
     <bpmndi:BPMNPlane id="Plane_CL4" bpmnElement="CL4">
       <bpmndi:BPMNShape id="P_HanhKhach_di" bpmnElement="P_HanhKhach" isHorizontal="true">
         <dc:Bounds x="0" y="0" width="1236" height="44" />
