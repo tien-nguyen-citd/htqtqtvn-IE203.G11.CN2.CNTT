@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" xmlns:tns="http://bpmn.io/schema/bpmn" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_HT2" targetNamespace="http://bpmn.io/schema/bpmn" exporter="coursework/tools/bpmn/builder.ts" exporterVersion="1.0">
+<bpmn:definitions xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" xmlns:tns="http://bpmn.io/schema/bpmn" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_HT2" targetNamespace="http://bpmn.io/schema/bpmn">
   <bpmn:message id="ThongDiep_KhieuNai" name="Khiếu nại của hành khách" />
-  <bpmn:collaboration id="HT2">
+  <bpmn:collaboration id="HT2" name="Tiếp nhận và giải quyết khiếu nại của hành khách">
     <bpmn:participant id="P_HanhKhach" name="Hành khách" />
     <bpmn:participant id="P_VNA" name="Vietnam Airlines" processRef="QuyTrinh_HT2" />
     <bpmn:participant id="P_CangVu" name="Cảng vụ hàng không" />
@@ -11,6 +11,7 @@
     <bpmn:messageFlow id="Tin_CangVu" name="Báo cáo kết quả giải quyết khiếu nại" sourceRef="B8" targetRef="P_CangVu" />
   </bpmn:collaboration>
   <bpmn:process id="QuyTrinh_HT2" name="Tiếp nhận và giải quyết khiếu nại của hành khách" isExecutable="false">
+    <bpmn:documentation>Quy trình bắt đầu khi Vietnam Airlines tiếp nhận khiếu nại của hành khách về bồi thường ứng trước, thiệt hại hành lý hoặc dịch vụ khác. Hãng kết thúc việc xử lý khi đã xác nhận khoản bồi thường ứng trước bổ sung hoặc bác khiếu nại về khoản này, bồi thường thiệt hại hành lý hoặc thông báo căn cứ miễn trách nhiệm, hay gửi phản hồi về dịch vụ.</bpmn:documentation>
     <bpmn:property id="KetQuaGiaiQuyet" name="Kết quả giải quyết" />
     <bpmn:laneSet id="QuyTrinh_HT2_LaneSet">
       <bpmn:lane id="L_ChamSoc" name="Chăm sóc khách hàng">
@@ -230,7 +231,7 @@
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">bpmn:getProcessProperty('Tiếp nhận và giải quyết khiếu nại của hành khách', 'Kết quả giải quyết') = 'da-phan-hoi-dich-vu'</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
   </bpmn:process>
-  <bpmn:collaboration id="CongTac_B4">
+  <bpmn:collaboration id="CongTac_B4" name="Kiểm tra hồ sơ khiếu nại hành lý">
     <bpmn:participant id="P_VNA_B4" name="Vietnam Airlines" processRef="QuyTrinh_B4" />
     <bpmn:participant id="P_HanhKhach_B4" name="Hành khách" />
     <bpmn:messageFlow id="Tin_DieuKien" name="Thông báo điều kiện trước khởi kiện còn thiếu" sourceRef="B19" targetRef="P_HanhKhach_B4" />
@@ -403,7 +404,7 @@
     <bpmn:sequenceFlow id="F_B20_M6" sourceRef="B20" targetRef="M6" />
     <bpmn:sequenceFlow id="F_M6_Z1" sourceRef="M6" targetRef="Z1" />
   </bpmn:process>
-  <bpmn:collaboration id="CongTac_B5">
+  <bpmn:collaboration id="CongTac_B5" name="Giải quyết yêu cầu bồi thường thiệt hại hành lý">
     <bpmn:participant id="P_VNA_B5" name="Vietnam Airlines" processRef="QuyTrinh_B5" />
     <bpmn:participant id="P_HanhKhach_B5" name="Hành khách" />
     <bpmn:messageFlow id="Tin_ChiTra" name="Xác nhận khoản bồi thường đã chi" sourceRef="B30" targetRef="P_HanhKhach_B5" />
@@ -584,7 +585,7 @@
     <bpmn:sequenceFlow id="F_B30_Z2" sourceRef="B30" targetRef="Z2" />
     <bpmn:sequenceFlow id="F_B31_Z3" sourceRef="B31" targetRef="Z3" />
   </bpmn:process>
-  <bpmndi:BPMNDiagram id="Diagram_HT2">
+  <bpmndi:BPMNDiagram id="Diagram_HT2" name="Tiếp nhận và giải quyết khiếu nại của hành khách">
     <bpmndi:BPMNPlane id="Plane_HT2" bpmnElement="HT2">
       <bpmndi:BPMNShape id="P_HanhKhach_di" bpmnElement="P_HanhKhach" isHorizontal="true">
         <dc:Bounds x="0" y="0" width="1390" height="42" />
